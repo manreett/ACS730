@@ -2,7 +2,7 @@ packer {
   required_plugins {
     amazon = {
       source  = "github.com/hashicorp/amazon"
-      version = "~> 1.3"
+      version = "1.2.8"
     }
   }
 }
@@ -23,12 +23,9 @@ variable "owner" {
 }
 
 source "amazon-ebs" "al2023_nginx" {
-  region                  = var.aws_region
-  instance_type           = "t3.micro"
-  ssh_username            = "ec2-user"
-  ssh_interface           = "session_manager"
-  communicator            = "ssh"
-  iam_instance_profile    = "LabInstanceProfile"
+  region                      = var.aws_region
+  instance_type               = "t3.micro"
+  ssh_username                = "ec2-user"
   associate_public_ip_address = true
 
   source_ami_filter {
@@ -41,8 +38,7 @@ source "amazon-ebs" "al2023_nginx" {
     owners      = ["amazon"]
   }
 
-  ami_name        = "${var.project}-golden-nginx-{{timestamp}}"
-  ami_description = "ACS730 Assignment 2 Pre-Baked Nginx Golden AMI"
+  ami_name = "${var.project}-golden-nginx-{{timestamp}}"
 
   tags = {
     Name      = "${var.project}-golden-nginx"
