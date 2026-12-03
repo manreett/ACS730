@@ -1,0 +1,7 @@
+---
+- name: Configure ACS730 Assignment 2 Web Servers
+  hosts: role_web
+  become: true
+  gather_facts: true
+  roles:
+    - webserver

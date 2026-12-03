@@ -1,0 +1,101 @@
+name: Assignment 2 - Terraform & Ansible Deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'assignment2/**'
+      - '.github/workflows/assignment2.yml'
+  workflow_dispatch:
+    inputs:
+      destroy:
+        description: 'Set to true to run terraform destroy instead of apply'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  TF_WORKING_DIR: assignment2/terraform
+  ANSIBLE_WORKING_DIR: assignment2/ansible
+
+jobs:
+  deploy:
+    name: Provision & Configure via SSM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+
+      - name: Terraform Init & Validate
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: |
+          terraform fmt -check -recursive
+          terraform init
+          terraform validate
+
+      - name: Terraform Destroy (when requested)
+        if: github.event.inputs.destroy == 'true'
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: terraform destroy -auto-approve
+
+      - name: Terraform Apply
+        if: github.event.inputs.destroy != 'true'
+        id: tf_apply
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        run: |
+          terraform apply -auto-approve
+          INSTANCE_ID=$(terraform output -json web_instance_ids | jq -r '.[0]')
+          PUBLIC_IP=$(terraform output -json web_public_ips | jq -r '.[0]')
+          echo "instance_id=$INSTANCE_ID" >> "$GITHUB_OUTPUT"
+          echo "public_ip=$PUBLIC_IP" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for SSM Agent registration
+        if: github.event.inputs.destroy != 'true'
+        run: |
+          for i in $(seq 1 30); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=${{ steps.tf_apply.outputs.instance_id }}" \
+              --query "InstanceInformationList[0].PingStatus" --output text)
+            if [ "$STATUS" = "Online" ]; then
+              echo "SSM Agent is Online"
+              break
+            fi
+            echo "Waiting for SSM Agent ($i/30)..."
+            sleep 5
+          done
+
+      - name: Install Ansible & AWS SSM dependencies
+        if: github.event.inputs.destroy != 'true'
+        run: |
+          pip install --quiet ansible boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+          curl -s "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb" -o "/tmp/session-manager-plugin.deb"
+          sudo dpkg -i /tmp/session-manager-plugin.deb
+
+      - name: Run Ansible Role over SSM
+        if: github.event.inputs.destroy != 'true'
+        working-directory: ${{ env.ANSIBLE_WORKING_DIR }}
+        run: |
+          ansible-inventory --graph
+          ansible-playbook site.yml
+
+      - name: Verify HTTP 200 endpoint
+        if: github.event.inputs.destroy != 'true'
+        run: |
+          curl -fsS "http://${{ steps.tf_apply.outputs.public_ip }}/"

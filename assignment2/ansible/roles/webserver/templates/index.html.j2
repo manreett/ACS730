@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ webserver_title }}</title>
+</head>
+<body>
+  <h1>{{ webserver_title }}</h1>
+  <p><strong>Host:</strong> {{ ansible_hostname }} ({{ inventory_hostname }})</p>
+  <p><strong>Environment:</strong> {{ webserver_environment }}</p>
+  <p><strong>Configured via:</strong> Ansible Role (Dynamic Inventory + SSM)</p>
+</body>
+</html>

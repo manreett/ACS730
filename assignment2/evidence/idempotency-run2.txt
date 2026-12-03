@@ -1,0 +1,21 @@
+
+PLAY [Configure ACS730 Assignment 2 Web Servers] *******************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-077aee3feac136340]
+
+TASK [webserver : Install Nginx web server] ************************************
+ok: [i-077aee3feac136340]
+
+TASK [webserver : Ensure web root directory exists] ****************************
+ok: [i-077aee3feac136340]
+
+TASK [webserver : Deploy custom index.html from Jinja2 template] ***************
+ok: [i-077aee3feac136340]
+
+TASK [webserver : Ensure Nginx service is started and enabled at boot] *********
+ok: [i-077aee3feac136340]
+
+PLAY RECAP *********************************************************************
+i-077aee3feac136340        : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
