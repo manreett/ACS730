@@ -1,0 +1,21 @@
+{
+    "Policy": {
+        "PolicyName": "acs730-lab8-deploy",
+        "PolicyId": "ANPAXHBUB7KNCCEJOIIZV",
+        "Arn": "arn:aws:iam::496177904282:policy/acs730-lab8-deploy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-12-04T12:05:30+00:00",
+        "UpdateDate": "2026-12-04T12:05:30+00:00"
+    }
+}
+]633;E;echo "";a3e26d5e-38c8-445e-b882-56eb24b9e0ea]633;C
+Fri Dec  4 12:05:34 UTC 2026
+{
+    "UserId": "AROAXHBUB7KNJORTBS6CS:i-0cb20656437f102e3",
+    "Account": "496177904282",
+    "Arn": "arn:aws:sts::496177904282:assumed-role/LabRole/i-0cb20656437f102e3"
+}
