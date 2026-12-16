@@ -47,5 +47,5 @@ jobs:
 
       - name: Run Flask Unit Tests
         run: |
-          python3 -m pip install -r final-project/app/requirements-dev.txt
+          python3 -m pip install -r final-project/app/requirements.txt -r final-project/app/requirements-dev.txt
           pytest final-project/app/
