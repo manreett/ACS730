@@ -19,6 +19,15 @@ resource "aws_instance" "web" {
   vpc_security_group_ids = [aws_security_group.web.id]
   iam_instance_profile   = "LabInstanceProfile"
 
+  metadata_options {
+    http_endpoint = "enabled"
+    http_tokens   = "required"
+  }
+
+  root_block_device {
+    encrypted = true
+  }
+
   depends_on = [aws_route_table_association.public]
 
   tags = merge(local.common_tags, {
@@ -27,12 +36,40 @@ resource "aws_instance" "web" {
   })
 }
 
+# Accepted risk: optional artifact bucket uses AES256 AWS-managed encryption rather than
+# a customer-managed KMS key to avoid unnecessary KMS key charges within the Learner Lab budget.
+# Author: Manreet Kaur. Date: 2026-12-15.
+# tfsec:ignore:aws-s3-encryption-customer-key
 resource "aws_s3_bucket" "artifacts" {
   count         = var.create_artifact_bucket ? 1 : 0
   bucket        = "${local.name_prefix}-artifacts"
   force_destroy = true
 
   tags = merge(local.common_tags, { Name = "${local.name_prefix}-artifacts" })
+}
+
+resource "aws_s3_bucket_public_access_block" "artifacts" {
+  count                   = var.create_artifact_bucket ? 1 : 0
+  bucket                  = aws_s3_bucket.artifacts[0].id
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+# Accepted risk: optional artifact bucket uses AES256 AWS-managed encryption rather than
+# a customer-managed KMS key to avoid KMS permissions/charges in the Learner Lab environment.
+# Author: Manreet Kaur. Date: 2026-12-15.
+# tfsec:ignore:aws-s3-encryption-customer-key
+resource "aws_s3_bucket_server_side_encryption_configuration" "artifacts" {
+  count  = var.create_artifact_bucket ? 1 : 0
+  bucket = aws_s3_bucket.artifacts[0].id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
 }
 
 resource "aws_cloudwatch_metric_alarm" "high_cpu" {

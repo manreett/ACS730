@@ -30,6 +30,10 @@ resource "aws_vpc" "main" {
   tags = merge(local.common_tags, { Name = "${local.name_prefix}-vpc" })
 }
 
+# Accepted risk: public web subnets require auto-assigned public IPv4 addresses
+# so internet traffic can reach the web tier directly without a NAT Gateway.
+# Author: Manreet Kaur. Date: 2026-12-15.
+# tfsec:ignore:aws-ec2-no-public-ip-subnet
 resource "aws_subnet" "public" {
   for_each                = local.public_subnets
   vpc_id                  = aws_vpc.main.id
@@ -62,6 +66,11 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
+# Accepted risk: public web application requires HTTP port 80 ingress from 0.0.0.0/0
+# and outbound 0.0.0.0/0 egress for dnf updates and AWS SSM Agent communication.
+# Author: Manreet Kaur. Date: 2026-12-15.
+# tfsec:ignore:aws-ec2-no-public-ingress-sgr
+# tfsec:ignore:aws-ec2-no-public-egress-sgr
 resource "aws_security_group" "web" {
   name        = "${local.name_prefix}-web-sg"
   description = "Web tier ingress for ${var.environment}"
