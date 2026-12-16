@@ -5,5 +5,5 @@ metadata:
   namespace: final-project
 data:
   APP_ENV: "dev"
-  APP_RELEASE: "v5"
+  APP_RELEASE: "v6"
   BACKEND_URL: "http://52.205.245.18/"
