@@ -12,8 +12,8 @@ permissions:
   contents: read
 
 jobs:
-  security-and-validate:
-    name: tfsec-and-validate
+  tfsec:
+    name: tfsec
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
