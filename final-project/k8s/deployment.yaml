@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fp-frontend
+  namespace: final-project
+  labels:
+    app: fp-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fp-frontend
+  template:
+    metadata:
+      labels:
+        app: fp-frontend
+    spec:
+      containers:
+        - name: fp-frontend
+          image: acs730-fp-frontend:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: fp-app-config
+            - secretRef:
+                name: fp-app-secret
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 192Mi

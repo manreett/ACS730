@@ -1,0 +1,51 @@
+name: final-project-ci
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-ci.yml'
+      - '.github/workflows/final-project-deploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  security-and-validate:
+    name: tfsec-and-validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Terraform Format & Validate
+        run: |
+          terraform -chdir=final-project/terraform fmt -check -recursive
+          terraform -chdir=final-project/terraform/dev init -backend=false -input=false
+          terraform -chdir=final-project/terraform/dev validate
+          terraform -chdir=final-project/terraform/prod init -backend=false -input=false
+          terraform -chdir=final-project/terraform/prod validate
+
+      - name: Run tfsec Security Gate (HIGH/CRITICAL blocks merge)
+        uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: final-project/terraform
+          additional_args: --minimum-severity HIGH
+
+      - name: Validate Kubernetes Manifests with kubeconform
+        run: |
+          curl -sSfL -o /tmp/kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          sudo install -m 0755 /tmp/kubeconform /usr/local/bin/kubeconform
+          kubeconform -strict -summary final-project/k8s/
+
+      - name: Run Flask Unit Tests
+        run: |
+          python3 -m pip install -r final-project/app/requirements-dev.txt
+          pytest final-project/app/

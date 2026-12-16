@@ -1,0 +1,92 @@
+=== ANSIBLE DYNAMIC INVENTORY ===
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-0fc3a54fd88bf4814
+  |--@role_web:
+  |  |--i-0fc3a54fd88bf4814
+
+=== ANSIBLE RUN 1 (CONFIGURE VM) ===
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+
+PLAY [Configure ACS730 Final Project Backend VM] *******************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Platform linux on host i-0fc3a54fd88bf4814 is using the discovered
+Python interpreter at /usr/bin/python3.9, but future installation of another
+Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.15/reference_appendices/interpreter_discovery.html for more information.
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Install Nginx web server] ************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Ensure web root directory exists] ****************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Deploy backend JSON payload from Jinja2 template] ************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Ensure Nginx service is started and enabled at boot] *********
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0fc3a54fd88bf4814]
+
+RUNNING HANDLER [webserver : Reload nginx] *************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+changed: [i-0fc3a54fd88bf4814]
+
+PLAY RECAP *********************************************************************
+i-0fc3a54fd88bf4814        : ok=6    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+=== ANSIBLE RUN 2 (IDEMPOTENCY CHECK) ===
+[WARNING]: Collection amazon.aws does not support Ansible version 2.15.3
+[DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' 
+instead. This feature will be removed from amazon.aws in a release after 
+2026-12-01. Deprecation warnings can be disabled by setting 
+deprecation_warnings=False in ansible.cfg.
+
+PLAY [Configure ACS730 Final Project Backend VM] *******************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+[WARNING]: Platform linux on host i-0fc3a54fd88bf4814 is using the discovered
+Python interpreter at /usr/bin/python3.9, but future installation of another
+Python interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.15/reference_appendices/interpreter_discovery.html for more information.
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Install Nginx web server] ************************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Ensure web root directory exists] ****************************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Deploy backend JSON payload from Jinja2 template] ************
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0fc3a54fd88bf4814]
+
+TASK [webserver : Ensure Nginx service is started and enabled at boot] *********
+[WARNING]: Collection community.aws does not support Ansible version 2.15.3
+ok: [i-0fc3a54fd88bf4814]
+
+PLAY RECAP *********************************************************************
+i-0fc3a54fd88bf4814        : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

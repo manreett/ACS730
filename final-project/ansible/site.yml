@@ -1,0 +1,7 @@
+---
+- name: Configure ACS730 Final Project Backend VM
+  hosts: role_web
+  become: true
+  gather_facts: true
+  roles:
+    - webserver

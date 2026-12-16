@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fp-app-config
+  namespace: final-project
+data:
+  APP_ENV: "dev"
+  APP_RELEASE: "v1"
+  BACKEND_URL: "http://52.205.245.18/"

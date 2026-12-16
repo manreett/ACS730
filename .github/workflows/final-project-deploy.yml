@@ -1,0 +1,95 @@
+name: final-project-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-deploy.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy-infra-and-vm:
+    name: Terraform & Ansible Deploy (dev)
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_SESSION_TOKEN: ${{ secrets.AWS_SESSION_TOKEN }}
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify Session-Scoped AWS Identity
+        run: aws sts get-caller-identity
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Terraform Init, Validate, & Apply (dev)
+        working-directory: final-project/terraform/dev
+        run: |
+          terraform init -input=false
+          terraform validate
+          terraform apply -input=false -auto-approve
+
+      - name: Configure VM Layer via Ansible over SSM
+        working-directory: final-project/ansible
+        run: |
+          pip install --quiet ansible boto3 botocore
+          ansible-galaxy collection install amazon.aws community.aws
+          ansible-playbook -i inventory/aws_ec2.yml site.yml
+
+  deploy-k8s:
+    name: Kubernetes Rollout on Self-Hosted Runner
+    needs: deploy-infra-and-vm
+    runs-on: self-hosted
+    env:
+      CLUSTER: acs730
+      NS: final-project
+      DEPLOYMENT: fp-frontend
+      KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compute Image Tag from Commit SHA
+        id: meta
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - name: Build Container Image
+        run: docker build -t "acs730-fp-frontend:${{ steps.meta.outputs.tag }}" final-project/app/
+
+      - name: Load Image into kind Cluster
+        run: kind load docker-image "acs730-fp-frontend:${{ steps.meta.outputs.tag }}" --name "$CLUSTER"
+
+      - name: Apply Kubernetes Manifests
+        run: |
+          kubectl apply -n "$NS" \
+            -f final-project/k8s/configmap.yaml \
+            -f final-project/k8s/deployment.yaml \
+            -f final-project/k8s/service.yaml
+
+      - name: Update Deployment Image Tag
+        run: kubectl -n "$NS" set image "deployment/$DEPLOYMENT" fp-frontend="acs730-fp-frontend:${{ steps.meta.outputs.tag }}"
+
+      - name: Wait for Rollout Gate
+        run: kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+
+      - name: Smoke Test Two-Service Integration
+        run: |
+          curl -fsS --retry 5 --retry-delay 2 http://localhost:30080/healthz
+          echo ""
+          curl -fsS --retry 5 --retry-delay 2 http://localhost:30080/
+          echo ""
+
+      - name: Verify Live Cluster Resources
+        if: always()
+        run: kubectl -n "$NS" get deployment,svc,endpoints,pods -o wide
