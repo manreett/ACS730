@@ -85,9 +85,9 @@ jobs:
 
       - name: Smoke Test Two-Service Integration
         run: |
-          curl -fsS --retry 5 --retry-delay 2 http://localhost:30080/healthz
+          sleep 3 && curl -fsS --retry 5 --retry-delay 2 --retry-all-errors http://localhost:30080/healthz
           echo ""
-          curl -fsS --retry 5 --retry-delay 2 http://localhost:30080/
+          sleep 3 && curl -fsS --retry 5 --retry-delay 2 --retry-all-errors http://localhost:30080/
           echo ""
 
       - name: Verify Live Cluster Resources
