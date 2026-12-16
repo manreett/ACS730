@@ -92,4 +92,4 @@ jobs:
 
       - name: Verify Live Cluster Resources
         if: always()
-        run: kubectl -n "$NS" get deployment,svc,endpoints,pods -o wide
+        run: kubectl -n "$NS" get deployment,svc,pods -o wide
