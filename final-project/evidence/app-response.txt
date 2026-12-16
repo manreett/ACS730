@@ -1,0 +1,29 @@
+Wed Dec 16 05:49:19 UTC 2026
+=== KUBERNETES FRONTEND (/healthz) ===
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 16 Dec 2026 05:49:19 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 56
+
+{"release":"v8","service":"frontend-k8s","status":"ok"}
+
+=== TWO-SERVICE INTEGRATED RESPONSE (K8S -> EC2 VM) ===
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Wed, 16 Dec 2026 05:49:19 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 377
+
+{"backend_response":{"data":{"configured_by":"Ansible (Dynamic Inventory + SSM)","environment":"dev","host":"ip-10-40-1-122","instance_id":"i-06cdfd9b2d3d58402","service":"backend-vm","title":"ACS730 Final Project - Backend VM Service (v8)"},"reachable":true,"status_code":200},"backend_url":"http://100.55.18.121/","environment":"dev","release":"v8","service":"frontend-k8s"}
+
+=== CLOUDWATCH MONITORING ALARM ===
+{
+    "AlarmName": "acs730-fp-dev-mkaur910-high-cpu",
+    "StateValue": "OK",
+    "MetricName": "CPUUtilization",
+    "Threshold": 80.0,
+    "StateReason": "Threshold Crossed: no datapoints were received for 2 periods and 2 missing datapoints were treated as [NonBreaching]."
+}

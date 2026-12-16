@@ -6,4 +6,4 @@ metadata:
 data:
   APP_ENV: "dev"
   APP_RELEASE: "v8"
-  BACKEND_URL: "http://52.205.245.18/"
+  BACKEND_URL: "http://100.55.18.121/"

@@ -1,5 +1,6 @@
 ## Demo Video
-* **Screencast Link (5–10 min, viewable without sign-in):** PASTE_YOUR_VIDEO_LINK_HERE_AFTER_RECORDING
+* **Screencast Link (5–10 min, viewable without sign-in):** 
+https://drive.google.com/file/d/1jOWXrjRyH_-_YuVVXHeOS-m7JuDHAxd9/view?usp=sharing
 
 ---
 

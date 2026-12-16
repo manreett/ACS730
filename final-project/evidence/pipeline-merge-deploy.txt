@@ -1,0 +1,533 @@
+Terraform & Ansible Deploy (dev)	Set up job	﻿2026-12-16T05:30:32.0129425Z Current runner version: '2.338.2'
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0157512Z ##[group]Runner Image Provisioner
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0158564Z Hosted Compute Agent
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0159186Z Version: 20261111.635
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0159813Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0160611Z Build Date: 2026-11-11T01:49:01Z
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0161262Z Worker ID: {465067c7-83d8-4f5c-a48e-4d3d4b599bae}
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0162332Z Region: us-east-1
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0162937Z Cloud: AWS
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0163505Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0164972Z ##[group]Operating System
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0165661Z Ubuntu
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0166431Z 26.04.1
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0166993Z LTS
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0167501Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0168130Z ##[group]Runner Image
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0168758Z Image: ubuntu-26.04
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0169347Z Version: 20261129.15.1
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0170490Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0172250Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0173150Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0174342Z ##[group]GITHUB_TOKEN Permissions
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0176956Z Contents: read
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0177558Z Metadata: read
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0178126Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0180416Z Secret source: Actions
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0181392Z Cache mode: write
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0182237Z Prepare workflow directory
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0680508Z Prepare all required actions
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.0735038Z Getting action download info
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:32.3349738Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:33.4418921Z Download action repository 'hashicorp/setup-terraform@v3' (SHA:b9cd54a3c349d3f38e8881555d616ced269862dd)
+Terraform & Ansible Deploy (dev)	Set up job	2026-12-16T05:30:33.6500994Z Complete job name: Terraform & Ansible Deploy (dev)
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	﻿2026-12-16T05:30:33.7123552Z ##[group]Run actions/checkout@v4
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7124357Z with:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7124862Z   repository: manreett/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7128618Z   token: ***
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7129137Z   ssh-strict: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7129774Z   ssh-user: git
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7130233Z   persist-credentials: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7130735Z   clean: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7131210Z   sparse-checkout-cone-mode: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7131729Z   fetch-depth: 1
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7132174Z   fetch-tags: false
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7132649Z   show-progress: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7133105Z   lfs: false
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7133540Z   submodules: false
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7134024Z   set-safe-directory: true
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7134536Z   allow-unsafe-pr-checkout: false
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7135220Z env:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7135799Z   AWS_ACCESS_KEY_ID: ***
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7136818Z   AWS_SECRET_ACCESS_KEY: ***
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7141885Z   AWS_SESSION_TOKEN: ***
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7142365Z   AWS_DEFAULT_REGION: us-east-1
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:33.7142978Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9827671Z Syncing repository: manreett/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9829699Z ##[group]Getting Git version info
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9830351Z Working directory is '/home/runner/work/ACS730/ACS730'
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9831114Z [command]/usr/bin/git version
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9831422Z git version 2.56.1
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9834014Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9844576Z Temporarily overriding HOME='/home/runner/work/_temp/024740c6-c07a-42ba-ac3b-ba36df446576' before making global git config changes
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9845425Z Adding repository directory to the temporary git global config as a safe directory
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:34.9846813Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACS730/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0295104Z Deleting the contents of '/home/runner/work/ACS730/ACS730'
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0300229Z ##[group]Initializing the repository
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0308431Z [command]/usr/bin/git init /home/runner/work/ACS730/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0759328Z hint: Using 'master' as the name for the initial branch. This default branch name
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0760055Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0760706Z hint: to use in all of your new repositories, which will suppress this warning,
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0761193Z hint: call:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0761452Z hint:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0761842Z hint: 	git config --global init.defaultBranch <name>
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0762407Z hint:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0762794Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0763288Z hint: 'development'. The just-created branch can be renamed via this command:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0763701Z hint:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0763988Z hint: 	git branch -m <name>
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0764266Z hint:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0764660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0780092Z Initialized empty Git repository in /home/runner/work/ACS730/ACS730/.git/
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0789383Z [command]/usr/bin/git remote add origin https://github.com/manreett/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0848228Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0848832Z ##[group]Disabling automatic garbage collection
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0850566Z [command]/usr/bin/git config --local gc.auto 0
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0873563Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0874076Z ##[group]Setting up auth
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0879533Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.0900798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3014947Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3038357Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3215363Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3238047Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3412582Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3437739Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3438591Z ##[group]Fetching the repository
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.3443361Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ab93052829bb68f73ed8caca6cd6fab41eff0a60:refs/remotes/origin/main
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7567190Z From https://github.com/manreett/ACS730
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7567796Z  * [new ref]         ab93052829bb68f73ed8caca6cd6fab41eff0a60 -> origin/main
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7579214Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7579936Z ##[group]Determining the checkout info
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7580492Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7581390Z [command]/usr/bin/git sparse-checkout disable
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7637521Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7654677Z ##[group]Checking out the ref
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7658082Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7862352Z Switched to a new branch 'main'
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7869531Z branch 'main' set up to track 'origin/main'.
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7877911Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7916875Z [command]/usr/bin/git log -1 --format=%H
+Terraform & Ansible Deploy (dev)	Run actions/checkout@v4	2026-12-16T05:30:35.7934006Z ab93052829bb68f73ed8caca6cd6fab41eff0a60
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	﻿2026-12-16T05:30:35.8093003Z ##[group]Run aws sts get-caller-identity
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8093412Z ^[[36;1maws sts get-caller-identity^[[0m
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8115350Z shell: /usr/bin/bash -e {0}
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8115846Z env:
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8116661Z   AWS_ACCESS_KEY_ID: ***
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8117027Z   AWS_SECRET_ACCESS_KEY: ***
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8119461Z   AWS_SESSION_TOKEN: ***
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8119739Z   AWS_DEFAULT_REGION: us-east-1
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:35.8120001Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:39.4777436Z {
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:39.4778250Z     "UserId": "AROAXHBUB7KNGXRNPQ53E:user5422841=mkaur910@myseneca.ca",
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:39.4778868Z     "Account": "496177904282",
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:39.4783706Z     "Arn": "arn:aws:sts::496177904282:assumed-role/voclabs/user5422841=mkaur910@myseneca.ca"
+Terraform & Ansible Deploy (dev)	Verify Session-Scoped AWS Identity	2026-12-16T05:30:39.4784245Z }
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	﻿2026-12-16T05:30:39.5611270Z ##[group]Run hashicorp/setup-terraform@v3
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5611728Z with:
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5612038Z   terraform_version: 1.10.5
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5612312Z   terraform_wrapper: false
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5612590Z   cli_config_credentials_hostname: app.terraform.io
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5612927Z env:
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5613274Z   AWS_ACCESS_KEY_ID: ***
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5613604Z   AWS_SECRET_ACCESS_KEY: ***
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5616771Z   AWS_SESSION_TOKEN: ***
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5617044Z   AWS_DEFAULT_REGION: us-east-1
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.5617369Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.6779556Z (node:2332) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.6780555Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Terraform & Ansible Deploy (dev)	Run hashicorp/setup-terraform@v3	2026-12-16T05:30:39.8742391Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/d8ebc69e-cb1f-47ed-8ee8-fce9169e74ef
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	﻿2026-12-16T05:30:40.3866476Z ##[group]Run terraform init -input=false
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3867104Z ^[[36;1mterraform init -input=false^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3867439Z ^[[36;1mterraform validate^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3867763Z ^[[36;1mterraform apply -input=false -auto-approve^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3888406Z shell: /usr/bin/bash -e {0}
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3888811Z env:
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3889308Z   AWS_ACCESS_KEY_ID: ***
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3889667Z   AWS_SECRET_ACCESS_KEY: ***
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3892185Z   AWS_SESSION_TOKEN: ***
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3892459Z   AWS_DEFAULT_REGION: us-east-1
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.3892725Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.4426751Z ^[[0m^[[1mInitializing the backend...^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5076589Z ^[[0m^[[32m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5077206Z Successfully configured the backend "s3"! Terraform will automatically
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5077679Z use this backend unless the backend configuration changes.^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5941173Z ^[[0m^[[1mInitializing modules...^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5956805Z - web_stack in ../modules/web-stack
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5963324Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.5963950Z - Reusing previous version of hashicorp/aws from the dependency lock file
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:40.6837375Z - Installing hashicorp/aws v5.100.0...
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9739455Z - Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9740178Z 
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9757636Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9758293Z ^[[0m^[[32m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9758855Z You may now begin working with Terraform. Try running "terraform plan" to see
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9759519Z any changes that are required for your infrastructure. All Terraform commands
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9760082Z should now work.
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9760280Z 
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9760495Z If you ever set or change modules or backend configuration for Terraform,
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9760979Z rerun this command to reinitialize your working directory. If you forget, other
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:45.9761511Z commands will detect it and remind you to do so if necessary.^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:47.5498843Z ^[[32m^[[1mSuccess!^[[0m The configuration is valid.
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:47.5516847Z ^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.4987199Z ^[[0m^[[1mmodule.web_stack.data.aws_region.current: Reading...^[[0m^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.5001837Z ^[[0m^[[1mmodule.web_stack.data.aws_ami.al2023: Reading...^[[0m^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.5002768Z ^[[0m^[[1mmodule.web_stack.data.aws_availability_zones.available: Reading...^[[0m^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.5003547Z ^[[0m^[[1mmodule.web_stack.aws_vpc.main: Refreshing state... [id=vpc-0f04a02e68daf00a6]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.5004856Z ^[[0m^[[1mmodule.web_stack.data.aws_region.current: Read complete after 1s [id=us-east-1]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.5712586Z ^[[0m^[[1mmodule.web_stack.data.aws_availability_zones.available: Read complete after 1s [id=us-east-1]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:49.9685526Z ^[[0m^[[1mmodule.web_stack.data.aws_ami.al2023: Read complete after 1s [id=ami-0e44ec6b0201b9709]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.0488022Z ^[[0m^[[1mmodule.web_stack.aws_internet_gateway.main: Refreshing state... [id=igw-0e98310ae21c46aa6]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.0489653Z ^[[0m^[[1mmodule.web_stack.aws_subnet.public["a"]: Refreshing state... [id=subnet-0fff579cd34dced6b]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.0490661Z ^[[0m^[[1mmodule.web_stack.aws_subnet.public["b"]: Refreshing state... [id=subnet-078d43668d694c0e1]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.0491596Z ^[[0m^[[1mmodule.web_stack.aws_security_group.web: Refreshing state... [id=sg-0e2d02b932f35451e]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.1068749Z ^[[0m^[[1mmodule.web_stack.aws_route_table.public: Refreshing state... [id=rtb-0de391dbbdaadb1c0]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.1918551Z ^[[0m^[[1mmodule.web_stack.aws_route_table_association.public["a"]: Refreshing state... [id=rtbassoc-0e69d9b87268e6617]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.1920192Z ^[[0m^[[1mmodule.web_stack.aws_route_table_association.public["b"]: Refreshing state... [id=rtbassoc-09ef38c7c04bfb9b8]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:50.3659774Z ^[[0m^[[1mmodule.web_stack.aws_instance.web: Refreshing state... [id=i-06cdfd9b2d3d58402]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.5458550Z ^[[0m^[[1mmodule.web_stack.aws_cloudwatch_metric_alarm.high_cpu: Refreshing state... [id=acs730-fp-dev-mkaur910-high-cpu]^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.7691801Z 
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.7693450Z ^[[0m^[[1m^[[32mNo changes.^[[0m^[[1m Your infrastructure matches the configuration.^[[0m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.7693832Z 
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.7694096Z ^[[0mTerraform has compared your real infrastructure against your configuration
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:51.7694691Z and found no differences, so no changes are needed.
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0822862Z ^[[0m^[[1m^[[32m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0823770Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0824392Z ^[[0m^[[0m^[[1m^[[32m
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0824909Z Outputs:
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0825106Z 
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0825401Z ^[[0mcloudwatch_alarm_name = "acs730-fp-dev-mkaur910-high-cpu"
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0825774Z vpc_id = "vpc-0f04a02e68daf00a6"
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0826316Z web_instance_id = "i-06cdfd9b2d3d58402"
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0826641Z web_public_ip = "100.55.18.121"
+Terraform & Ansible Deploy (dev)	Terraform Init, Validate, & Apply (dev)	2026-12-16T05:30:52.0827018Z web_url = "http://100.55.18.121/"
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	﻿2026-12-16T05:30:52.0912624Z ##[group]Run pip install --quiet ansible boto3 botocore
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0913066Z ^[[36;1mpip install --quiet ansible boto3 botocore^[[0m
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0913499Z ^[[36;1mansible-galaxy collection install amazon.aws community.aws^[[0m
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0913914Z ^[[36;1mansible-playbook -i inventory/aws_ec2.yml site.yml^[[0m
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0931988Z shell: /usr/bin/bash -e {0}
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0932327Z env:
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0932960Z   AWS_ACCESS_KEY_ID: ***
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0933277Z   AWS_SECRET_ACCESS_KEY: ***
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0935903Z   AWS_SESSION_TOKEN: ***
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0936317Z   AWS_DEFAULT_REGION: us-east-1
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:30:52.0936623Z ##[endgroup]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:08.6592696Z Starting galaxy collection install process
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:08.6594330Z Nothing to do. All requested collections are already installed. If you want to reinstall them, consider using `--force`.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:09.1904598Z [WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:09.1905804Z [DEPRECATION WARNING]: The 'tags' host variable is deprecated. Use 'ec2_tags' instead. This feature will be removed from collection 'amazon.aws' in a release after 2026-12-01.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1809393Z [WARNING]: Found variable using reserved name 'tags'.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1809955Z Origin: <unknown>
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1810137Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1810250Z tags
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1810339Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1825607Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1826206Z PLAY [Configure ACS730 Final Project Backend VM] *******************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1826551Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:10.1826730Z TASK [Gathering Facts] *********************************************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:13.4029271Z [WARNING]: Host 'i-06cdfd9b2d3d58402' is using the discovered Python interpreter at '/usr/bin/python3.9', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:13.4062265Z ok: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:13.4062855Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:13.4063111Z TASK [webserver : Install Nginx web server] ************************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:16.8284749Z ok: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:16.8285152Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:16.8285392Z TASK [webserver : Ensure web root directory exists] ****************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:19.1661531Z ok: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:19.1662424Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:19.1662764Z TASK [webserver : Deploy backend JSON payload from Jinja2 template] ************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1593807Z [DEPRECATION WARNING]: INJECT_FACTS_AS_VARS default to `True` is deprecated, top-level facts will not be auto injected after the change. This feature will be removed from ansible-core version 2.24.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1595221Z Origin: /home/runner/work/ACS730/ACS730/final-project/ansible/roles/webserver/templates/index.html.j2
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1595634Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1595793Z Use `ansible_facts["fact_name"]` (no `ansible_` prefix) instead.
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1596326Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1651261Z changed: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1651538Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:22.1651820Z TASK [webserver : Ensure Nginx service is started and enabled at boot] *********
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:24.7436279Z ok: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:24.7436849Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:24.7437077Z RUNNING HANDLER [webserver : Reload nginx] *************************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:27.2349478Z changed: [i-06cdfd9b2d3d58402]
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:27.2349890Z 
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:27.2350123Z PLAY RECAP *********************************************************************
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:27.2350948Z i-06cdfd9b2d3d58402        : ok=6    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+Terraform & Ansible Deploy (dev)	Configure VM Layer via Ansible over SSM	2026-12-16T05:31:27.2351425Z 
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	﻿2026-12-16T05:31:27.4685906Z Post job cleanup.
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5317619Z [command]/usr/bin/git version
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5341591Z git version 2.56.1
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5367579Z Temporarily overriding HOME='/home/runner/work/_temp/5ade5d54-7619-4568-badc-73a5b3460ef0' before making global git config changes
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5368694Z Adding repository directory to the temporary git global config as a safe directory
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5371143Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ACS730/ACS730
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5400820Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5425521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5619745Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5644825Z http.https://github.com/.extraheader
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5650892Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5669981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5875676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Terraform & Ansible Deploy (dev)	Post Run actions/checkout@v4	2026-12-16T05:31:27.5901002Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Terraform & Ansible Deploy (dev)	Complete job	﻿2026-12-16T05:31:27.6215325Z Cleaning up orphan processes
+Terraform & Ansible Deploy (dev)	Complete job	2026-12-16T05:31:27.6472358Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, hashicorp/setup-terraform@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Kubernetes Rollout on Self-Hosted Runner	Set up job	﻿2026-12-16T05:31:31.1185801Z Current runner version: '2.338.2'
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1200185Z Runner name: 'acs730-workstation'
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1201792Z Runner group name: 'Default'
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1203702Z Machine name: 'ip-172-31-24-72'
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1209820Z ##[group]GITHUB_TOKEN Permissions
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1214180Z Contents: read
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1215564Z Metadata: read
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1216683Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1221556Z Secret source: Actions
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1223437Z Cache mode: write
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.1225266Z Prepare workflow directory
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.2121268Z Prepare all required actions
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.2288761Z Getting action download info
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:31.5050942Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Kubernetes Rollout on Self-Hosted Runner	Set up job	2026-12-16T05:31:32.0108097Z Complete job name: Kubernetes Rollout on Self-Hosted Runner
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	﻿2026-12-16T05:31:32.2710332Z ##[group]Run actions/checkout@v4
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2712108Z with:
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2712834Z   repository: manreett/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2727297Z   token: ***
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2728882Z   ssh-strict: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2729614Z   ssh-user: git
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2730331Z   persist-credentials: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2731175Z   clean: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2731892Z   sparse-checkout-cone-mode: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2732803Z   fetch-depth: 1
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2734133Z   fetch-tags: false
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2736371Z   show-progress: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2737535Z   lfs: false
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2738480Z   submodules: false
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2739281Z   set-safe-directory: true
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2740220Z   allow-unsafe-pr-checkout: false
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2743161Z env:
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2743907Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2744662Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2745431Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2746416Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.2747671Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5593732Z Syncing repository: manreett/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5599612Z ##[group]Getting Git version info
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5618202Z Working directory is '/home/ec2-user/actions-runner/_work/ACS730/ACS730'
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5622656Z [command]/usr/bin/git version
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5625135Z git version 2.50.1
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5642713Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5669331Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/90f2ab70-7ee4-45bb-aa39-3af4bda86829/.gitconfig'
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5679736Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/90f2ab70-7ee4-45bb-aa39-3af4bda86829' before making global git config changes
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5688210Z Adding repository directory to the temporary git global config as a safe directory
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5695928Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/ACS730/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5782928Z [command]/usr/bin/git config --local --get remote.origin.url
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5854573Z https://github.com/manreett/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5879206Z ##[group]Removing previously created refs, to avoid conflicts
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5885836Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5960856Z refs/heads/main
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.5976137Z [command]/usr/bin/git checkout --detach
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6038365Z HEAD is now at 2e04b12 fix(ci): retry transient empty reply during NodePort endpoint switch
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6157553Z [command]/usr/bin/git branch --delete --force main
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6193512Z Deleted branch main (was 2e04b12).
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6267241Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6270064Z [command]/usr/bin/git submodule status
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6833308Z ##[group]Cleaning the repository
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6837040Z [command]/usr/bin/git clean -ffdx
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6891234Z [command]/usr/bin/git reset --hard HEAD
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.6982006Z HEAD is now at 2e04b12 fix(ci): retry transient empty reply during NodePort endpoint switch
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7012947Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7018630Z ##[group]Disabling automatic garbage collection
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7037391Z [command]/usr/bin/git config --local gc.auto 0
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7118331Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7124461Z ##[group]Setting up auth
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7132520Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7175160Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7796357Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.7878901Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.8446295Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.8510884Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.8961608Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.9018021Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.9069152Z ##[group]Fetching the repository
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:32.9124611Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ab93052829bb68f73ed8caca6cd6fab41eff0a60:refs/remotes/origin/main
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0760563Z From https://github.com/manreett/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0800835Z  + 2e04b12...ab93052 ab93052829bb68f73ed8caca6cd6fab41eff0a60 -> origin/main  (forced update)
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0822798Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0826255Z ##[group]Determining the checkout info
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0829838Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0831953Z [command]/usr/bin/git sparse-checkout disable
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.0924563Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1020117Z ##[group]Checking out the ref
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1099909Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1216864Z Warning: you are leaving 1 commit behind, not connected to
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1236580Z any of your branches:
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1239094Z 
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1240995Z   2e04b12 fix(ci): retry transient empty reply during NodePort endpoint switch
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1243750Z 
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1245812Z If you want to keep it by creating a new branch, this may be a good time
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1249176Z to do so with:
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1252583Z 
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1261987Z  git branch <new-branch-name> 2e04b12
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1264038Z 
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1265021Z Switched to a new branch 'main'
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1267375Z branch 'main' set up to track 'origin/main'.
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1291073Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1423080Z [command]/usr/bin/git log -1 --format=%H
+Kubernetes Rollout on Self-Hosted Runner	Run actions/checkout@v4	2026-12-16T05:31:33.1484246Z ab93052829bb68f73ed8caca6cd6fab41eff0a60
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	﻿2026-12-16T05:31:33.2812049Z ##[group]Run echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2815709Z ^[[36;1mecho "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2834592Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2836582Z env:
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2838055Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2839780Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2908446Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2911207Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Compute Image Tag from Commit SHA	2026-12-16T05:31:33.2913553Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	﻿2026-12-16T05:31:33.3594957Z ##[group]Run docker build -t "acs730-fp-frontend:sha-ab93052829bb" final-project/app/
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3600405Z ^[[36;1mdocker build -t "acs730-fp-frontend:sha-ab93052829bb" final-project/app/^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3609005Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3610177Z env:
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3611100Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3613362Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3614585Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3616373Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.3618341Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8049268Z #0 building with "default" instance using docker driver
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8051668Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8052635Z #1 [internal] load build definition from Dockerfile
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8055501Z #1 transferring dockerfile: 634B done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8057853Z #1 DONE 0.0s
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8059711Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8062437Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.8487813Z #2 DONE 0.2s
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9426542Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9435325Z #3 [internal] load .dockerignore
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9480966Z #3 transferring context: 2B done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9486205Z #3 DONE 0.0s
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9528734Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9560541Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9571272Z #4 DONE 0.0s
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9572805Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9573591Z #5 [internal] load build context
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9575488Z #5 transferring context: 173B done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9577335Z #5 DONE 0.0s
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9578496Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9579139Z #6 [2/6] WORKDIR /app
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9580310Z #6 CACHED
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9580978Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9582051Z #7 [5/6] COPY app.py ./
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9585430Z #7 CACHED
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9586274Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9586902Z #8 [3/6] COPY requirements.txt ./
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9588278Z #8 CACHED
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9589009Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9589893Z #9 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9591584Z #9 CACHED
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9592293Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9593650Z #10 [6/6] RUN useradd --system --no-create-home --uid 10001 appuser  && chown -R appuser:appuser /app
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9596385Z #10 CACHED
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9597080Z 
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9597665Z #11 exporting to image
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9598928Z #11 exporting layers done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9602587Z #11 writing image sha256:c83a779c33d30a826303248e1019571f2afbdf5caa1d14363ea13caa651906e3 done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9606034Z #11 naming to docker.io/library/acs730-fp-frontend:sha-ab93052829bb done
+Kubernetes Rollout on Self-Hosted Runner	Build Container Image	2026-12-16T05:31:33.9607960Z #11 DONE 0.0s
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	﻿2026-12-16T05:31:33.9728397Z ##[group]Run kind load docker-image "acs730-fp-frontend:sha-ab93052829bb" --name "$CLUSTER"
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9731390Z ^[[36;1mkind load docker-image "acs730-fp-frontend:sha-ab93052829bb" --name "$CLUSTER"^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9737218Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9738363Z env:
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9739957Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9741297Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9742636Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9744212Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:33.9745950Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Load Image into kind Cluster	2026-12-16T05:31:34.2004154Z Image with ID: sha256:c83a779c33d30a826303248e1019571f2afbdf5caa1d14363ea13caa651906e3 already present on the node acs730-control-plane but is missing the tag docker.io/library/acs730-fp-frontend:sha-ab93052829bb. re-tagging...
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	﻿2026-12-16T05:31:34.3629008Z ##[group]Run kubectl apply -n "$NS" \
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3630597Z ^[[36;1mkubectl apply -n "$NS" \^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3631981Z ^[[36;1m  -f final-project/k8s/configmap.yaml \^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3633512Z ^[[36;1m  -f final-project/k8s/deployment.yaml \^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3635291Z ^[[36;1m  -f final-project/k8s/service.yaml^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3644005Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3645197Z env:
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3646158Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3647175Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3648212Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3650971Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.3652602Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.8762759Z configmap/fp-app-config configured
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:34.9387165Z deployment.apps/fp-frontend configured
+Kubernetes Rollout on Self-Hosted Runner	Apply Kubernetes Manifests	2026-12-16T05:31:35.1509227Z service/fp-frontend unchanged
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	﻿2026-12-16T05:31:35.1771124Z ##[group]Run kubectl -n "$NS" set image "deployment/$DEPLOYMENT" fp-frontend="acs730-fp-frontend:sha-ab93052829bb"
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1776108Z ^[[36;1mkubectl -n "$NS" set image "deployment/$DEPLOYMENT" fp-frontend="acs730-fp-frontend:sha-ab93052829bb"^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1783483Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1784519Z env:
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1785359Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1786257Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1787210Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1788348Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.1789575Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Update Deployment Image Tag	2026-12-16T05:31:35.2703956Z deployment.apps/fp-frontend image updated
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	﻿2026-12-16T05:31:35.2843539Z ##[group]Run kubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2846549Z ^[[36;1mkubectl -n "$NS" rollout status "deployment/$DEPLOYMENT" --timeout=120s^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2851739Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2852757Z env:
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2853598Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2854521Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2864855Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2866586Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.2869260Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.5233481Z Waiting for deployment "fp-frontend" rollout to finish: 0 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.5359562Z Waiting for deployment "fp-frontend" rollout to finish: 0 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.5543461Z Waiting for deployment "fp-frontend" rollout to finish: 0 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:35.5723925Z Waiting for deployment "fp-frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:45.8571978Z Waiting for deployment "fp-frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:45.9725735Z Waiting for deployment "fp-frontend" rollout to finish: 1 out of 2 new replicas have been updated...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:45.9927265Z Waiting for deployment "fp-frontend" rollout to finish: 1 old replicas are pending termination...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:52.1793207Z Waiting for deployment "fp-frontend" rollout to finish: 1 old replicas are pending termination...
+Kubernetes Rollout on Self-Hosted Runner	Wait for Rollout Gate	2026-12-16T05:31:52.2270306Z deployment "fp-frontend" successfully rolled out
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	﻿2026-12-16T05:31:52.2402940Z ##[group]Run sleep 3 && curl -fsS --retry 5 --retry-delay 2 --retry-all-errors http://localhost:30080/healthz
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2404628Z ^[[36;1msleep 3 && curl -fsS --retry 5 --retry-delay 2 --retry-all-errors http://localhost:30080/healthz^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2405534Z ^[[36;1mecho ""^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2406420Z ^[[36;1msleep 3 && curl -fsS --retry 5 --retry-delay 2 --retry-all-errors http://localhost:30080/^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2407095Z ^[[36;1mecho ""^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2410185Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2410550Z env:
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2410841Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2411187Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2411520Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2411946Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:52.2412394Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:55.2579826Z {"release":"v8","service":"frontend-k8s","status":"ok"}
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:31:55.2595602Z 
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:32:01.3873031Z {"backend_response":{"error":"<urlopen error timed out>","reachable":false},"backend_url":"http://52.205.245.18/","environment":"dev","release":"v8","service":"frontend-k8s"}
+Kubernetes Rollout on Self-Hosted Runner	Smoke Test Two-Service Integration	2026-12-16T05:32:01.3880308Z 
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	﻿2026-12-16T05:32:01.3934907Z ##[group]Run kubectl -n "$NS" get deployment,svc,pods -o wide
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3935632Z ^[[36;1mkubectl -n "$NS" get deployment,svc,pods -o wide^[[0m
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3941462Z shell: /usr/bin/bash -e {0}
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3941841Z env:
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3942122Z   CLUSTER: acs730
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3942428Z   NS: final-project
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3942751Z   DEPLOYMENT: fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3943155Z   KUBECONFIG: /home/ec2-user/.kube/fp-deployer.conf
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.3943640Z ##[endgroup]
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5247449Z NAME                          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS    IMAGES                                SELECTOR
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5259156Z deployment.apps/fp-frontend   2/2     2            2           3h54m   fp-frontend   acs730-fp-frontend:sha-ab93052829bb   app=fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5290348Z 
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5291802Z NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5293561Z service/fp-frontend   NodePort   10.96.180.252   <none>        80:30080/TCP   3h54m   app=fp-frontend
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5294611Z 
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5295546Z NAME                               READY   STATUS        RESTARTS   AGE   IP            NODE                   NOMINATED NODE   READINESS GATES
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5298028Z pod/fp-frontend-6d7bc6ddf-wd72q    1/1     Terminating   0          27s   10.244.0.16   acs730-control-plane   <none>           <none>
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5300633Z pod/fp-frontend-77888dcfb8-scnpx   1/1     Running       0          16s   10.244.0.18   acs730-control-plane   <none>           <none>
+Kubernetes Rollout on Self-Hosted Runner	Verify Live Cluster Resources	2026-12-16T05:32:01.5302941Z pod/fp-frontend-77888dcfb8-xwjn5   1/1     Running       0          26s   10.244.0.17   acs730-control-plane   <none>           <none>
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	﻿2026-12-16T05:32:01.5567428Z Post job cleanup.
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.7823581Z [command]/usr/bin/git version
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8016420Z git version 2.50.1
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8113293Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/91158904-6c56-4134-a0ea-68afcd9b36b8/.gitconfig'
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8133258Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/91158904-6c56-4134-a0ea-68afcd9b36b8' before making global git config changes
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8149683Z Adding repository directory to the temporary git global config as a safe directory
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8168941Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/ACS730/ACS730
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8286133Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.8369572Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.9060197Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.9123133Z http.https://github.com/.extraheader
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.9191450Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:01.9436407Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:02.0513907Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Kubernetes Rollout on Self-Hosted Runner	Post Run actions/checkout@v4	2026-12-16T05:32:02.0600931Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Kubernetes Rollout on Self-Hosted Runner	Complete job	﻿2026-12-16T05:32:02.1442576Z Cleaning up orphan processes
+Kubernetes Rollout on Self-Hosted Runner	Complete job	2026-12-16T05:32:02.2704108Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

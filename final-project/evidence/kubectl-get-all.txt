@@ -1,0 +1,12 @@
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS    IMAGES                                SELECTOR
+deployment.apps/fp-frontend   2/2     2            2           3h57m   fp-frontend   acs730-fp-frontend:sha-ab93052829bb   app=fp-frontend
+
+NAME                  TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE     SELECTOR
+service/fp-frontend   NodePort   10.96.180.252   <none>        80:30080/TCP   3h57m   app=fp-frontend
+
+NAME                    ENDPOINTS                           AGE
+endpoints/fp-frontend   10.244.0.17:8000,10.244.0.18:8000   3h57m
+
+NAME                               READY   STATUS    RESTARTS   AGE     IP            NODE                   NOMINATED NODE   READINESS GATES
+pod/fp-frontend-77888dcfb8-scnpx   1/1     Running   0          3m24s   10.244.0.18   acs730-control-plane   <none>           <none>
+pod/fp-frontend-77888dcfb8-xwjn5   1/1     Running   0          3m34s   10.244.0.17   acs730-control-plane   <none>           <none>
