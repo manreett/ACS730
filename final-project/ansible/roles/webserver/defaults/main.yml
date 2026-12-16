@@ -2,5 +2,5 @@
 webserver_package: nginx
 webserver_service: nginx
 webserver_port: 80
-webserver_title: "ACS730 Final Project - Backend VM Service (v6)"
+webserver_title: "ACS730 Final Project - Backend VM Service (v7)"
 webserver_environment: "dev"
